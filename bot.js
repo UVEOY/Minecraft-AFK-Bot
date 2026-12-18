@@ -20,7 +20,6 @@ function createBot() {
 
   bot.on('spawn', () => {
     console.log('Bot joined the server!');
-    
     setTimeout(() => {
       bot.chat('/register BotPass123 BotPass123');
       bot.chat('/login BotPass123');
@@ -35,16 +34,10 @@ function createBot() {
   });
 
   bot.on('death', () => {
-    console.log('Bot died, respawning...');
     bot.respawn();
   });
 
-  bot.on('kicked', (reason) => {
-    console.log('Kicked for:', reason);
-  });
-
   bot.on('end', () => {
-    console.log('Disconnected, reconnecting in 10s...');
     clearInterval(moveInterval);
     setTimeout(createBot, 10000);
   });
