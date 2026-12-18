@@ -20,6 +20,12 @@ function createBot() {
 
   bot.on('spawn', () => {
     console.log('Bot joined the server!');
+    
+    setTimeout(() => {
+      bot.chat('/register BotPass123 BotPass123');
+      bot.chat('/login BotPass123');
+    }, 2000);
+
     clearInterval(moveInterval);
     moveInterval = setInterval(() => {
       if (!bot || !bot.entity) return;
@@ -49,4 +55,3 @@ function createBot() {
 }
 
 createBot();
-
