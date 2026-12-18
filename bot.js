@@ -15,7 +15,7 @@ function createBot() {
     host: config.serverHost,
     port: config.serverPort,
     username: config.botUsername,
-    version: false
+    version: '1.21.4'
   });
 
   bot.on('spawn', () => {
