@@ -23,15 +23,9 @@ function createBot() {
     clearInterval(moveInterval);
     moveInterval = setInterval(() => {
       if (!bot || !bot.entity) return;
-      bot.setControlState('jump', true);
-      bot.setControlState('forward', true);
-      setTimeout(() => {
-        if (bot && bot.entity) {
-          bot.setControlState('jump', false);
-          bot.setControlState('forward', false);
-        }
-      }, 500);
-    }, 3000);
+      const yaw = Math.random() * Math.PI * 2;
+      bot.look(yaw, 0, true);
+    }, 10000);
   });
 
   bot.on('death', () => {
@@ -39,10 +33,14 @@ function createBot() {
     bot.respawn();
   });
 
+  bot.on('kicked', (reason) => {
+    console.log('Kicked for:', reason);
+  });
+
   bot.on('end', () => {
-    console.log('Disconnected, reconnecting in 5s...');
+    console.log('Disconnected, reconnecting in 10s...');
     clearInterval(moveInterval);
-    setTimeout(createBot, 5000);
+    setTimeout(createBot, 10000);
   });
 
   bot.on('error', (err) => {
@@ -51,3 +49,4 @@ function createBot() {
 }
 
 createBot();
+
