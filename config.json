@@ -1,6 +1,6 @@
 {
-  "serverHost": "example.aternos.me",
-  "serverPort": 12345,
-  "botUsername": "MyBot",
+  "serverHost": "OMG-smp.aternos.me",
+  "serverPort": 20965,
+  "botUsername": "AFK_Bot",
   "botChunk": 1
 }
